@@ -1,5 +1,5 @@
 
-## Query pengecekan untuk a/p
+## Query
 
 - Debit 
 ```mysql
