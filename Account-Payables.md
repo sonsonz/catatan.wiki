@@ -7,13 +7,14 @@ select sum(credit) as amount from gl_voucher where item_coa like '200010' and (v
 ```
 
 - Credit
-```mysql        select
-            sum( round( ( ((invoice.price*invoice.quantity)-((invoice.price*invoice.quantity)*(invoice.discount/100))) + (((invoice.price*invoice.quantity)-((invoice.price*invoice.quantity)*(invoice.discount/100)))*(inv.tax/100)) ) * 100 ,0) / 100 ) as total
-        from
-            bo_pi inv
-            inner join bo_pi_detail invoice on invoice.pi_no = inv.pi_no
-        where
-            inv.pi_date >= '2015-11-01' and inv.pi_date <= '2015-11-30'
+```mysql        
+select
+   sum( round( ( ((invoice.price*invoice.quantity)-((invoice.price*invoice.quantity)*(invoice.discount/100))) + (((invoice.price*invoice.quantity)-((invoice.price*invoice.quantity)*(invoice.discount/100)))*(inv.tax/100)) ) * 100 ,0) / 100 ) as total
+from
+    bo_pi inv
+    inner join bo_pi_detail invoice on invoice.pi_no = inv.pi_no
+where
+    inv.pi_date >= '2015-11-01' and inv.pi_date <= '2015-11-30'
 ```
 
 - Pengecekan alokasi account payables
